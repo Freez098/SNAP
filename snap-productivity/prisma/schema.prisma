@@ -1,0 +1,204 @@
+generator client {
+  provider        = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+}
+
+model User {
+  id               Int       @id @default(autoincrement())
+  name             String
+  email            String    @unique
+  password         String
+  nim              String?
+  faculty          String?
+  avatar           String?
+  balance          Float     @default(0)
+  monthlyBudget    Float     @default(0)
+  dailyLimit       Float     @default(50000)
+  isVerified       Boolean   @default(false)
+  verificationCode String?
+  studyStreak      Int       @default(0)
+  lastStudyDate    DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  snapCoins     Int       @default(0)
+
+  spotifyAccessToken  String?
+  spotifyRefreshToken String?
+
+  expenses      Expense[]
+  subscriptions Subscription[]
+  savingGoals   SavingGoal[]
+  roadmaps      StudyRoadmap[]
+  projects      Project[]
+  flashcards    Flashcard[]
+  schedules     DailySchedule[]
+  sessions      Session[]
+  conversations ChatConversation[]
+  audioNotes    AudioNote[]
+  focusSessions FocusSession[]
+}
+
+model AudioNote {
+  id             Int      @id @default(autoincrement())
+  title          String   @default("Audio Note")
+  rawTranscript  String
+  aiSummary      String?
+  translatedText String?
+  createdAt      DateTime @default(now())
+  userId         Int
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Session {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Expense {
+  id          Int      @id @default(autoincrement())
+  description String
+  amount      Float
+  category    String
+  emoji       String?
+  date        DateTime @default(now())
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model FocusSession {
+  id               Int      @id @default(autoincrement())
+  modeType         String   // "TASK_BOUND" | "MANUAL"
+  taskName         String
+  durationSeconds  Int
+  distractionCount Int      @default(0)
+  coinsEarned      Int      @default(0)
+  completedAt      DateTime @default(now())
+  userId           Int
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Subscription {
+  id            Int      @id @default(autoincrement())
+  name          String
+  amount        Float
+  category      String
+  icon          String?
+  nextBillDate  DateTime
+  userId        Int
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SavingGoal {
+  id           Int      @id @default(autoincrement())
+  title        String
+  targetAmount Float
+  savedAmount  Float    @default(0)
+  targetDate   DateTime
+  icon         String?
+  userId       Int
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model StudyRoadmap {
+  id        Int        @id @default(autoincrement())
+  topic     String
+  goal      String?    // Target akhir / big picture
+  examDate  DateTime?
+  totalDays Int        @default(30)
+  completedDays Int    @default(0)
+  userId    Int
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks     DailyTask[]
+}
+
+model DailyTask {
+  id            Int            @id @default(autoincrement())
+  day           Int            @default(1)
+  phase         Int            @default(1)      // Phase number (1, 2, 3...)
+  phaseTitle    String?                          // e.g. "Fondasi", "Intermediate"
+  order         Int            @default(0)      // Order within phase
+  title         String
+  description   String?
+  estimatedDays Int            @default(1)
+  done          Boolean        @default(false)
+  roadmapId     Int
+  roadmap       StudyRoadmap   @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  scheduleItems ScheduleItem[] // Items in planner linked to this step
+}
+
+model Project {
+  id        Int           @id @default(autoincrement())
+  title     String
+  deadline  DateTime
+  progress  Int           @default(0)
+  userId    Int
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  steps     ProjectStep[]
+}
+
+model ProjectStep {
+  id             Int     @id @default(autoincrement())
+  title          String
+  description    String?
+  done           Boolean @default(false)
+  estimatedHours Float
+  projectId      Int
+  project        Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Flashcard {
+  id       Int     @id @default(autoincrement())
+  front    String  
+  back     String  
+  category String
+  mastered Boolean @default(false)
+  userId   Int
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ChatConversation {
+  id        Int           @id @default(autoincrement())
+  title     String
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  userId    Int
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  ChatMessage[]
+}
+
+model ChatMessage {
+  id             Int              @id @default(autoincrement())
+  role           String
+  content        String           
+  createdAt      DateTime         @default(now())
+  conversationId Int
+  conversation   ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+}
+
+model DailySchedule {
+  id        Int            @id @default(autoincrement())
+  date      DateTime
+  prompt    String?        
+  userId    Int
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     ScheduleItem[]
+}
+
+model ScheduleItem {
+  id            Int           @id @default(autoincrement())
+  time          String
+  task          String
+  done          Boolean       @default(false)
+  roadmapTaskId Int?          // FK to DailyTask if this came from a roadmap
+  roadmapTask   DailyTask?    @relation(fields: [roadmapTaskId], references: [id], onDelete: SetNull)
+  scheduleId    Int
+  schedule      DailySchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+}

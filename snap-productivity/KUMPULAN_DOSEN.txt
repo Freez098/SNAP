@@ -1,0 +1,23 @@
+=========================================
+LINK HOSTING & ANGGOTA KELOMPOK SNAP
+=========================================
+
+1. (Isi Nama Lengkap Anggota 1) - Link Hosting: https://.....vercel.app
+2. (Isi Nama Lengkap Anggota 2) - Link Hosting: https://.....vercel.app
+3. (Isi Nama Lengkap Anggota 3) - Link Hosting: https://.....vercel.app
+*(Hapus/tambah baris sesuai jumlah kelompok)*
+
+=========================================
+AKSES UNTUK DOSEN PENGUJI (Pak Arwin)
+=========================================
+
+[ 1. Kredensial Login Website (App) ]
+Email    : arwin@tester.com  (Tolong Anda buatkan dulu akun ini di web Anda)
+Password : password123      (Atau apapun yang Anda daftarkan)
+
+[ 2. Kredensial Login Database (Supabase / Postgres) ]
+Supabase URL : (Isi dari variabel NEXT_PUBLIC_SUPABASE_URL di .env Anda)
+DB Password  : (Isi password Database Supabase Anda)
+Link Project : (Jika perlu, kasih link invite ke dashboard Supabase Anda atau URL connection string PostgreSQL-nya)
+
+Catatan: Password di database dijamin sudah dienkripsi (Hash) menggunakan Bcrypt sehingga tidak berbentuk plain-text.

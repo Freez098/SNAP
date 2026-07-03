@@ -1,0 +1,27 @@
+Nama Tim: [NAMA TIM ANDA]
+Anggota Tim:
+1. [NAMA LENGKAP ANDA] - [NIM ANDA]
+2. [NAMA ANGGOTA 2] - [NIM ANGGOTA 2]
+3. [NAMA ANGGOTA 3] - [NIM ANGGOTA 3]
+
+Teknologi yang Digunakan:
+- Framework: Next.js (Node.js Web Server)
+- Language: JavaScript (ES6+, Async/Await, Classes)
+- Database: MySQL (snap_db)
+- Styling: Vanilla CSS & TailwindCSS (untuk utilitas)
+- Icons: Lucide React
+- State Management: Zustand (Auth & App State)
+- API: Next.js Route Handlers (RESTful: GET, POST, PATCH)
+
+Link Template:
+- Murni hasil pengembangan sendiri (Custom Design) menggunakan teknik glassmorphism dan premium UI.
+
+Inovasi dan Kreativitas:
+1. Sistem Smart Economy: Manajemen keuangan real-time terintegrasi database.
+2. AI Learning Roadmap: Generator kurikulum belajar cerdas berbasis target ujian.
+3. Command Palette Search: Sistem pencarian fitur dengan efek blur sinematik (Spotlight style).
+4. Responsive Resizable Sidebar: Sidebar yang fleksibel dapat diatur lebarnya menggunakan mouse.
+5. Profile Management: Fitur ganti foto profil dengan sistem Cropping sebelum upload.
+
+Catatan Penilaian UTS:
+Seluruh indikator penilaian (JavaScript Syntax, Class & Inheritance, Async, Module System, NodeJS Server, Routing, HTTP Methods, Database Integration, dan UI) telah diimplementasikan sepenuhnya dalam kode program.

@@ -1,0 +1,139 @@
+# INFO PRESENTASI VIDEO AI — SNAP 🚀
+Dokumen ini disusun untuk membantu pengisian naskah (script) video presentasi AI proyek SNAP.
+
+---
+
+### 1. Pembagian Tugas Tim (Roles)
+* **Alvred Andrew Anggrawhi** (Product Owner): Menentukan arah pengembangan ide, mengumpulkan inspirasi fitur, serta bertanggung jawab penuh sebagai editor video dan pengisi suara utama.
+* **Nelvin Claudius** (Lead Developer): Bertanggung jawab penuh merancang struktur kode, arsitektur Next.js API, penulisan skema database Prisma, dan mengintegrasikan 20 fitur AI serta widget Spotify.
+* **Felicia Tania** (Designer Specialist): Mengembangkan desain tampilan antarmuka web (UI/UX) premium berbasis glassmorphism, animasi mikro, dan skema warna gelap.
+* **Fredy Johnaphan** (Bug Management / Scrum Master): Mengelola proses iterasi Agile, menangani audit keamanan DevSecOps (seperti hashing password & pencegahan celah IDOR), serta pengujian bug sistem.
+
+---
+
+### 2. Bahasa Pemrograman & Teknologi (Tech Stack)
+* **Front End**: JavaScript (ES6+), HTML5, dan CSS3 yang didukung penuh oleh framework utility-first **Tailwind CSS v4** untuk animasi interaktif dan layout responsif.
+* **Back End**: JavaScript (Node.js runtime) menggunakan **Next.js 16 Route Handlers** untuk membuat RESTful API (GET, POST, DELETE).
+* **Database**: SQL (menggunakan **PostgreSQL** yang di-host di platform cloud Supabase dan dikoneksikan secara type-safe via **Prisma ORM**).
+
+---
+
+### 3. Mesin AI yang Digunakan (AI Engine)
+* **Mesin AI Utama**: **Google Gemini 1.5 Flash / Gemini 2.0 Flash** terintegrasi menggunakan Vercel AI SDK.
+* **Versi & Biaya**: Menggunakan tingkat **Free Tier (gratis)** dari Google AI Studio API Key. Sangat ramah bagi kantong mahasiswa karena tidak memerlukan biaya bulanan.
+* **Kustomisasi**: Aplikasi juga menyediakan opsi multi-model di mana pengguna dapat memasukkan API Key pro mereka sendiri untuk berganti ke **Anthropic Claude 3.7**, **OpenAI GPT-4o**, atau **DeepSeek V3** secara dinamis di Topbar.
+
+---
+
+### 4. Cara Dosen Menjalankan Aplikasi di Localhost
+Berikut langkah mudah untuk dosen penguji agar bisa mencoba aplikasi secara lokal:
+1. Pastikan laptop sudah terinstal **Node.js** (versi 18 ke atas).
+2. Ekstrak file ZIP proyek, lalu buka folder `snap-productivity` menggunakan VS Code atau Terminal.
+3. Jalankan instalasi seluruh dependensi dengan mengetik:
+   ```bash
+   npm install
+   ```
+4. Hubungkan database client Prisma dengan perintah:
+   ```bash
+   npx prisma generate
+   ```
+   *(Koneksi PostgreSQL ke server cloud Supabase sudah disematkan otomatis di file .env lokal, dosen tidak perlu menginstal database MySQL/Postgres lagi di laptopnya!)*
+5. Jalankan server lokal:
+   ```bash
+   npm run dev
+   ```
+6. Buka browser dan ketik alamat: **`http://localhost:3000`**
+
+---
+
+### 5. Bantuan AI Selama Coding (Development Assistant)
+* Selama proses pemrograman, kami dibantu oleh **Gemini 2.5 Pro (Advanced Agentic Coding / Antigravity)** langsung di dalam IDE VS Code.
+* AI bertindak sebagai asisten pair-programming untuk membantu mempercepat penulisan query Prisma, debugging alur autentikasi token Spotify, pembersihan cache build Next.js, dan pembuatan file dokumentasi proyek.
+
+---
+
+### 6. Kendala Terbesar saat Coding (Challenges & Bottlenecks)
+* **Integrasi Output AI (JSON Parsing)**: Saat membuat fitur **AI Personalized Roadmap** dan **Smart Quiz**, model AI (Gemini) terkadang mengembalikan data dalam format teks mentah (Markdown) bukannya JSON bersih. Kami harus menulis parser khusus untuk membersihkan string respon AI agar frontend tidak crash saat membaca data roadmap studi atau pertanyaan kuis.
+* **Pengenalan Kalimat Alami (NLP Parsing) Keuangan**: Membangun regex dan logika parser yang fleksibel untuk memproses berbagai variasi ketikan kasual mahasiswa (seperti *"beli boba 20k"* vs *"bayar kosan 1.5jt"*) agar AI bisa mendeteksi nominal harga dan mengklasifikasikan kategori pengeluaran secara akurat ke database.
+* **Sinkronisasi Streak Belajar Real-Time**: Mengatur logika pembaruan *study streak* harian di database agar bertambah secara logis (hanya bertambah jika belajar di hari berikutnya, tidak bertambah jika belajar berkali-kali di hari yang sama, dan mereset streak menjadi 0 jika terlewat satu hari).
+* **Keamanan Multi-User & Spotify integration**: Mengubah sistem OAuth Spotify agar token akses langsung disimpan ke database privat di backend per User ID (bukan disimpan di memori global atau URL browser) untuk mencegah token ter-share antar pengguna SNAP.
+
+
+---
+
+### 7. Informasi Deployment & Batasan (Limitasi)
+* **Tempat Deploy**:
+  * **Situs Web**: Dihosting di **Vercel** menggunakan paket **Vercel Free Hobby Plan**.
+  * **Database**: Dihosting di **Supabase Cloud** menggunakan **Supabase Free Tier**.
+* **Limitasi/Batas Server**:
+  * **Vercel Free**: Bandwidth data bulanan maksimal 100GB dengan limit durasi eksekusi fungsi serverless 10-15 detik per request.
+  * **Supabase Free**: Kapasitas penyimpanan database maksimal 500MB (cukup untuk ratusan ribu data transaksi keuangan mahasiswa). Database akan masuk ke status hibernasi otomatis jika tidak ada aktivitas selama 1 minggu (diakali dengan cron job keep-alive).
+  * **Gemini API Free**: Batas permintaan maksimal 15 kali per menit (Rate Limit 15 RPM).
+
+---
+
+### 8. Alur Kerja Git (Git Workflow) yang Digunakan
+Kami menggunakan pendekatan **Feature Branch Workflow** (gabungan antara Scrum dan Git Flow sederhana) untuk memastikan kolaborasi kode yang rapi dan terhindar dari konflik:
+* **Branch `main`**: Cabang utama yang berisi kode produksi stabil (production-ready). Setiap kali kode digabungkan ke sini, Vercel akan otomatis melakukan build & release ke situs web `snap.vownverse.com`.
+* **Branch `develop`**: Cabang integrasi harian. Seluruh tim mengumpulkan fitur-fitur yang sudah selesai diuji ke cabang ini sebelum siap dirilis ke cabang `main`.
+* **Branch `feature/*`**: Cabang terisolasi tempat kami membuat fitur secara mandiri agar tidak mengganggu sistem utama yang sedang berjalan. Contoh penamaan cabang kami:
+  * `feature/spotify-bg-play` (membuat musik jalan di latar belakang)
+  * `feature/secure-token-db` (menyimpan token Spotify aman di PostgreSQL)
+* **Proses Penggabungan (Pull Request & Code Review)**: Ketika fitur di cabang `feature/*` selesai, kami tidak langsung menggabungkannya sendiri. Kami membuat *Pull Request* di GitHub agar kode ditinjau bersama (Peer Review) oleh anggota tim lain untuk memastikan kualitasnya.
+
+---
+
+### 9. Praktik Engineering & DevSecOps (Secure Coding)
+* **Test-Driven Development (TDD) Konseptual**:
+  Kami menerapkan siklus TDD untuk fitur kalkulasi hadiah **SNAP Coins**:
+  1. *Red (Merah)*: Menulis tes unit yang gagal terlebih dahulu untuk fungsi hitung koin.
+  2. *Green (Hijau)*: Menulis kode minimal agar tes tersebut lolos dan koin bertambah sesuai aksi (misal: menyelesaikan kuis).
+  3. *Refactor (Rapikan)*: Menata struktur kode agar bersih dan modular tanpa mengubah perilakunya.
+* **Praktik Extreme Programming (XP) yang Diterapkan**:
+  * *Pair Programming*: Lead Developer dan Bug specialist berkolaborasi memecahkan masalah kompleks seperti integrasi database token Spotify.
+  * *Refactoring*: Melakukan pembersihan kode berulang secara berkelanjutan (seperti menyederhanakan fungsi sinkronisasi data Topbar ke `fetchInitialData()`).
+  * *Continuous Integration*: Mengintegrasikan perubahan kecil secara berkala setiap hari ke cabang utama agar terhindar dari konflik integrasi besar di akhir proyek.
+* **Pendekatan CI/CD dan DevSecOps Dasar**:
+  * *CI (Continuous Integration)*: Setiap kali kode hendak digabungkan, developer wajib memastikan perintah `npm run build` dan linter ESLint lolos secara lokal.
+  * *CD (Continuous Deployment)*: Vercel secara otomatis mendeteksi pembaruan di cabang `main` lalu melakukan kompilasi otomatis dan merilisnya ke server langsung (`snap.vownverse.com`).
+  * *DevSecOps Dasar*: Setiap perubahan skema database diverifikasi terlebih dahulu sebelum diterapkan secara aman (`prisma db push`) ke cloud database Supabase.
+* **Pertimbangan OWASP / Secure Coding**:
+  * *Pencegahan IDOR (Insecure Direct Object Reference)*: Kami tidak pernah menggunakan parameter ID user di URL browser. Semua manipulasi data diverifikasi langsung berdasarkan User ID yang didapat dari dekripsi JWT Token di sisi server.
+  * *Enkripsi Password*: Sandi dienkripsi dengan algoritma Bcrypt (cost 12) sebelum masuk database.
+  * *Pencegahan SQL Injection*: Prisma ORM menangani semua input database secara bawaan menggunakan kueri terparameterisasi (*parameterized queries*).
+  * *Perlindungan Kebocoran Token*: OAuth Spotify diubah agar token akses disimpan langsung di database backend, bukan dikembalikan melalui parameter URL browser yang berisiko disadap.
+
+---
+
+### 10. Continuous Improvement & Lean Software Development
+* **Mekanisme Retrospective**:
+  Kami berkumpul setiap akhir Sprint (1 minggu sekali) untuk melakukan evaluasi menggunakan metode **Start, Stop, Continue**:
+  * *Start*: Mulai menguji build Next.js secara lokal sebelum melakukan push untuk menghindari kegagalan build di server produksi.
+  * *Stop*: Berhenti melakukan commit langsung ke cabang utama (`main`) tanpa review Pull Request di GitHub.
+  * *Continue*: Melanjutkan integrasi kode harian berskala kecil dan koordinasi instan via Discord.
+* **Penerapan Kaizen / PDCA**:
+  * *Plan (Rencana)*: Mengidentifikasi masalah bahwa koin SNAP di Topbar tidak sinkron setelah user menyelesaikan kuis sebelum halaman dimuat ulang.
+  * *Do (Lakukan)*: Menambahkan logika interval polling 10 detik di `Topbar.jsx` untuk sinkronisasi koin otomatis.
+  * *Check (Periksa)*: Memantau performa browser dan server database untuk memastikan tidak ada pemborosan bandwidth.
+  * *Act (Tindaklanjuti)*: Membakukan perubahan tersebut dan merilisnya secara permanen ke server produksi.
+* **Identifikasi Potensi Waste (Lean)**:
+  * *Defects*: Menghindari cacat kode kebocoran data dengan menerapkan enkripsi JWT Token dan validasi kepemilikan data di sisi server.
+  * *Waiting*: Mengurangi waktu tunggu (*delay*) akibat *cold start* serverless database Supabase dengan menambahkan *Cron Job keep-alive* harian.
+  * *Extra Features*: Menghindari pembuatan fitur berlebih di luar 20 fitur AI inti agar pengembangan tetap fokus dan selesai tepat waktu.
+
+---
+
+### 11. Penyusunan Dokumen Final & Artefak Pendukung
+Seluruh dokumen teknis dan metodologi pengembangan telah kami susun secara akademis di dalam file **`AGILE_DEVELOPMENT_DOCUMENT.md`** dengan menyertakan artefak visual berikut:
+* **Workflow Cabang Git (GitGraph)**: Diagram Mermaid visual yang menjelaskan bagaimana fitur dikerjakan di cabang `feature/*`, digabungkan ke `develop`, dan akhirnya dipromosikan ke `main` untuk deploy otomatis.
+* **Product Backlog Terstruktur**: Tabel backlog lengkap berisi *User Stories*, estimasi kompleksitas kerja (*Story Points* berbasis deret Fibonacci), dan skala prioritas dari tingkat *Critical* hingga *Medium*.
+* **Alur Flowchart Pengguna (User Journey)**: Peta alur proses dari kunjungan Landing Page -> Registrasi -> Verifikasi Kode OTP -> Login Sesi Cookie -> hingga akses ke dashboard terintegrasi.
+* **Model Aliran Data (Data Flow Model)**: Penjelasan teknis pertukaran data yang aman antara *Zustand Client State*, *Next.js API Route Handlers*, dan *Supabase Database* terenkripsi JWT.
+* **Entity Relationship Diagram (ERD)**: Struktur database relasional yang kami rancang menggunakan **Prisma Schema**, di mana entitas `User` memiliki hubungan *one-to-many* ke tabel:
+  * `Expense` (Pengeluaran finansial)
+  * `StudyRoadmap` & `DailySchedule` (Akademik studi)
+  * `Flashcard` & `FocusSession` (Fokus belajar)
+  * `Session` (Verifikasi token JWT)
+
+
+

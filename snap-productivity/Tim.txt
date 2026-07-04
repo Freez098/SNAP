@@ -1,27 +1,47 @@
-Nama Tim: [NAMA TIM ANDA]
+Nama Tim: Bisa Bisanya Bisa
+
 Anggota Tim:
-1. [NAMA LENGKAP ANDA] - [NIM ANDA]
-2. [NAMA ANGGOTA 2] - [NIM ANGGOTA 2]
-3. [NAMA ANGGOTA 3] - [NIM ANGGOTA 3]
+1. Nelvin Claudius - 241110058
+2. Felicia Tania - 241110135
+3. Fredy Johnaphan - 241110459
+4. Alvred Andrew Anggrawhi - 241110524
+
+Tema/Topik Website:
+Smart Economy (Ecosystem personal pembelajaran & finansial terintegrasi untuk mahasiswa)
 
 Teknologi yang Digunakan:
-- Framework: Next.js (Node.js Web Server)
-- Language: JavaScript (ES6+, Async/Await, Classes)
-- Database: MySQL (snap_db)
-- Styling: Vanilla CSS & TailwindCSS (untuk utilitas)
-- Icons: Lucide React
-- State Management: Zustand (Auth & App State)
-- API: Next.js Route Handlers (RESTful: GET, POST, PATCH)
+1. Framework Utama: Next.js 16.2.4 (App Router) & React 19.2.4
+2. Gaya & Layout: Tailwind CSS v4 dengan kombinasi Vanilla CSS untuk menangani animasi mikro (micro-animations) dan efek transisi yang halus.
+3. State Management: Zustand v5.0.12 (mengelola status global seperti timer fokus, data Spotify, bahasa aktif, dan SNAP Coins).
+4. Database & ORM: PostgreSQL (dihosting di Supabase) dengan Prisma ORM v7.8.0.
+5. Autentikasi: Custom JWT-based Authentication menggunakan library Jose v6.2.3 dan Bcrypt.js v3.0.3 untuk enkripsi password yang aman. Rute dilindungi di level server murni via Next.js middleware (proxy.js).
+6. Grafis Keuangan: Recharts v3.8.1 untuk visualisasi grafik analytics interaktif.
+7. Integrasi Musik: Spotify Web API (OAuth authentication & live currently playing song integration).
+8. Mesin AI (AI Engine): Vercel AI SDK terintegrasi multi-model (Gemini, Claude, GPT, DeepSeek).
 
-Link Template:
-- Murni hasil pengembangan sendiri (Custom Design) menggunakan teknik glassmorphism dan premium UI.
+Link Template yang Digunakan:
+- Murni hasil pengembangan sendiri (Custom Design / No Template) menggunakan teknik Glassmorphism modern dan premium dark UI yang dioptimalisasi mandiri.
 
-Inovasi dan Kreativitas:
-1. Sistem Smart Economy: Manajemen keuangan real-time terintegrasi database.
-2. AI Learning Roadmap: Generator kurikulum belajar cerdas berbasis target ujian.
-3. Command Palette Search: Sistem pencarian fitur dengan efek blur sinematik (Spotlight style).
-4. Responsive Resizable Sidebar: Sidebar yang fleksibel dapat diatur lebarnya menggunakan mouse.
-5. Profile Management: Fitur ganti foto profil dengan sistem Cropping sebelum upload.
+Inovasi dan Kreativitas pada Tampilan & Fungsionalitas:
+1. Sistem Smart Economy: Manajemen keuangan real-time dengan pencatatan berbasis teks kasual mahasiswa (NLP Parsing), deteksi pengeluaran anomali, kalkulator tabungan, dan visualisasi interaktif.
+2. AI Learning Roadmap: Generator kurikulum belajar cerdas berbasis topik dan target tanggal ujian secara otomatis menggunakan Google Gemini AI.
+3. Smart Study Material Quiz & Flashcards: Generator kuis pilihan ganda dan kartu hafalan interaktif otomatis dari unggahan file catatan (PDF/DOCX/Gambar) berhadiah SNAP Coins.
+4. Command Palette Search (Spotlight Style): Pintasan pencarian fitur global dengan animasi transisi cepat dan efek latar belakang blur sinematik.
+5. Responsive Resizable Sidebar: Panel sidebar yang fleksibel dan interaktif, lebarnya dapat diatur manual oleh user secara drag & drop menggunakan mouse.
+6. Profile Management: Penggantian foto profil lengkap dengan fitur Cropping interaktif di browser sebelum berkas di-upload ke server database.
+7. Interactive Swagger Sandbox: Halaman pengujian endpoint API interaktif (/swagger) buatan sendiri yang terintegrasi langsung di deployment untuk mempermudah live testing database.
 
-Catatan Penilaian UTS:
-Seluruh indikator penilaian (JavaScript Syntax, Class & Inheritance, Async, Module System, NodeJS Server, Routing, HTTP Methods, Database Integration, dan UI) telah diimplementasikan sepenuhnya dalam kode program.
+Link Hostingan & Kredensial Login Admin:
+* Link Hostingan (Situs Live): 
+1. Alvred - https://back-end1-ten.vercel.app/
+2. Nelvin - https://snap.vownverse.com/ (Main)
+3. Feli - https://fnaf-tech.vercel.app/
+4. Fredy - https://snap-seven-blush.vercel.app/
+* Halaman Swagger Sandbox: https://snap.vownverse.com/swagger
+* Kredensial Login Admin (Bypass OTP):
+  - Email: arwin@tester.com
+  - Password: password123
+
+Nilai yang Diharapkan & Alasan:
+* Nilai Harapan: 85+
+* Alasan: karena masi ada beberapa fitur yang tidak begitu konsisten secara globally seperti snap coins yang seharusnya masing masing akun punya value sendiri tapi di web kami masi terhubung satu sama lain.

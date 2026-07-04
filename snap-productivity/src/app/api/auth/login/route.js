@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import db from "@/lib/db";
-import { comparePassword } from "@/lib/auth";
+import { comparePassword, signToken, buildTokenCookie } from "@/lib/auth";
 import { sendVerificationEmail } from "@/lib/mail";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +32,27 @@ export async function POST(request) {
         { error: "Email atau password salah." },
         { status: 401 }
       );
+    }
+
+    // Khusus akun arwin@tester.com bypass verifikasi OTP dan langsung masuk
+    if (email.toLowerCase() === "arwin@tester.com") {
+      const token = await signToken({ userId: user.id, email: user.email });
+      const response = NextResponse.json({
+        success: true,
+        needsVerification: false,
+        message: "Login berhasil! Selamat datang di SNAP.",
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          nim: user.nim,
+          faculty: user.faculty,
+          balance: user.balance,
+          monthlyBudget: user.monthlyBudget,
+        },
+      });
+      response.headers.set("Set-Cookie", buildTokenCookie(token));
+      return response;
     }
 
     // 3. Generate kode OTP baru setiap kali login

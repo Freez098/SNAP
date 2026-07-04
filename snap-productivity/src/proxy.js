@@ -9,12 +9,13 @@ const COOKIE_NAME = "snap_token";
 export default async function proxy(request) {
   const { pathname } = request.nextUrl;
 
-  // 1. Lewati aset statis, favicon, rute autentikasi publik (API auth), dan rute cron keep-alive
+  // 1. Lewati aset statis, favicon, rute autentikasi publik (API auth), rute swagger, dan rute cron keep-alive
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api/auth/") ||
     pathname === "/api/cron/keep-alive" ||
     pathname === "/favicon.ico" ||
+    pathname === "/swagger" ||
     pathname.match(/\.(svg|png|jpg|jpeg|gif|webp|ico|css|js)$/)
   ) {
     return NextResponse.next();
